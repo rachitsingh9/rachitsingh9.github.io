@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rachit Singh</title>
+<meta name="claude:search" content="A minimal personal website with an About page and a Blog. The visitor reads a short introduction and opens blog posts from a dated list. Plain monospace text on a pale ground with a tinted header band. Also called a personal site, portfolio or homepage.">
+<style>
+/* Colors: change these to restyle the whole site. First value is light mode, second is dark mode. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f6f4,#161718);
+  --band:light-dark(#e4e6e3,#212325);
+  --ink:light-dark(#15181c,#e8e8e5);
+  --soft:light-dark(#565c64,#a3a8ad);
+  --link:light-dark(#1d55d0,#8db4ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:break-word}
+.wrap{max-width:860px;margin:0 auto;padding-inline:20px}
+a{color:var(--link);text-decoration:none}
+a:not([href]){color:inherit}
+a[href]:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+p{margin:0 0 24px}
+[hidden]{display:none!important}
+[data-view]{scroll-margin-top:400px}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);padding-block:26px 14px}
+header h1{font-size:32px;line-height:1.15;font-weight:400;margin:0 0 8px}
+header h1 a{color:inherit}
+header h1 a:hover{text-decoration:none}
+nav{display:flex;gap:24px}
+nav a{color:var(--soft);padding-block:10px}
+nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+</style>
+<header>
+  <div class="wrap">
+    <h1><a href="#about">Rachit Singh</a></h1>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:44px 72px}
+main h2{font-size:24px;line-height:1.3;font-weight:600;margin:0 0 8px}
+</style>
+<main class="wrap">
+
+  <!-- ABOUT PAGE -->
+  <section id="about" data-view>
+    <!-- To make a blue word clickable, add its address: <a href="https://your-link">GitHub</a> -->
+    <p>Hi, I’m <a>Rachit</a>.</p>
+
+    <p>I’m a Senior Manager of Data Engineering at SiriusXM, where I focus on building the data pipelines behind marketing and machine learning. I’m also completing my Executive MBA at Wharton. You can find my code on <a href="https://github.com/rachitsingh9">GitHub</a>.</p>
+
+    <p>Previously, I built data platforms for Fortune 500 clients at Sigmoid and a capacity prediction system at MobiTV.</p>
+    <!-- When the CV is uploaded next to this file, add this sentence to the paragraph above:
+         For more details about my experience, check out my <a href="Rachit_Singh_Resume.pdf">CV</a>. -->
+
+    <p>I enjoy competitive programming and quantitative finance.</p>
+  </section>
+
+  <!-- BLOG PAGE: this list fills itself in from the posts below -->
+  <style>
+  #list{list-style:none;margin:20px 0 0;padding:0}
+  #list li{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:8px}
+  time{color:var(--soft)}
+  article>time{display:block;margin-bottom:28px}
+  </style>
+  <section id="blog" data-view>
+    <h2>Blog</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <!-- POSTS: to add one, copy a whole <article> block, then change its id, date, title, and text.
+       The id becomes the address of the post, so use lowercase letters, digits, and hyphens. -->
+  <article id="starting-this-site" data-view data-post>
+    <h2>Starting this site</h2>
+    <time datetime="2026-12-29">December 29, 2026</time>
+    <p>I work on data pipelines by day, and lately I have been learning how to build AI agents. This site is where I plan to write down what I figure out along the way.</p>
+    <p>I expect most posts to fall into three groups: data engineering, building agents that do real work, and the occasional idea from business school that changed how I think about engineering.</p>
+    <p>More soon.</p>
+    <p><a href="#blog">Back to all posts</a></p>
+  </article>
+
+</main>
+
+<script>
+{
+  const views = [...document.querySelectorAll('[data-view]')];
+  const posts = [...document.querySelectorAll('[data-post]')]
+    .sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
+
+  // Build the blog list, newest post first.
+  for (const post of posts) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + post.id;
+    link.textContent = post.querySelector('h2').textContent;
+    li.append(post.querySelector('time').cloneNode(true), link);
+    document.getElementById('list').append(li);
+  }
+
+  // Show the one page named in the address, or About if there is none.
+  const show = () => {
+    const id = location.hash.slice(1);
+    const view = views.find(v => v.id === id) || views[0];
+    for (const v of views) v.hidden = v !== view;
+    const tab = view.hasAttribute('data-post') ? 'blog' : view.id;
+    for (const a of document.querySelectorAll('nav a')) {
+      if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
